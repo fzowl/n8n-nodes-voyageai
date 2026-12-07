@@ -31,6 +31,7 @@ describe('EmbeddingsVoyageAiMultimodal', () => {
 		// Create a mock VoyageAIClient instance
 		mockVoyageAIClient = {
 			multimodalEmbed: jest.fn(),
+			appendClientMetadata: jest.fn(),
 		} as unknown as jest.Mocked<VoyageAIClient>;
 
 		// Make the VoyageAIClient constructor return our mock instance
@@ -57,7 +58,7 @@ describe('EmbeddingsVoyageAiMultimodal', () => {
 
 	describe('Node Configuration', () => {
 		it('should have correct metadata', () => {
-			expect(embeddingsNode.description.displayName).toBe('Embeddings VoyageAI Multimodal');
+			expect(embeddingsNode.description.displayName).toBe('Embeddings Voyage AI by MongoDB Multimodal');
 			expect(embeddingsNode.description.name).toBe('embeddingsVoyageAiMultimodal');
 			expect(embeddingsNode.description.credentials?.[0].name).toBe('voyageAiApi');
 			expect(embeddingsNode.description.version).toBe(1);
@@ -195,6 +196,10 @@ describe('EmbeddingsVoyageAiMultimodal', () => {
 				model: 'voyage-multimodal-3',
 				inputType: undefined,
 				truncation: true,
+			});
+			expect(mockVoyageAIClient.appendClientMetadata).toHaveBeenCalledWith({
+				name: 'n8n-nodes-voyageai',
+				version: expect.any(String),
 			});
 			expect(logWrapper).toHaveBeenCalled();
 			expect(result.response).toBeDefined();
